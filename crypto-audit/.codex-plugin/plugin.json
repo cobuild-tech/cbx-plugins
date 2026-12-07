@@ -1,0 +1,50 @@
+{
+  "name": "crypto-audit",
+  "version": "1.0.0",
+  "description": "Audit the cryptography in your code against the December 2026 NSA/CISA warning and NIST IR 8547. Finds every algorithm in use, reports each as GOOD (keep) or BAD (broken or quantum-vulnerable) with its source, and writes a wave-by-wave plan to replace the bad ones with post-quantum and modern algorithms.",
+  "author": {
+    "name": "CobuildX",
+    "email": "emmanuel.r@cobuildx.ai",
+    "url": "https://cobuildx.ai"
+  },
+  "homepage": "https://github.com/cobuild-tech/cbx-plugins/tree/main/crypto-audit",
+  "repository": "https://github.com/cobuild-tech/cbx-plugins",
+  "license": "MIT",
+  "keywords": [
+    "cryptography",
+    "post-quantum",
+    "pqc",
+    "ml-kem",
+    "ml-dsa",
+    "security-audit",
+    "nist",
+    "cnsa-2.0",
+    "tls",
+    "encryption"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Crypto Audit",
+    "shortDescription": "Find weak and quantum-vulnerable crypto, plan replacements",
+    "longDescription": "Audit the cryptography in your code against the December 2026 NSA/CISA warning and NIST IR 8547. Finds every algorithm in use, reports each as GOOD (keep) or BAD (broken or quantum-vulnerable) with its source, and writes a wave-by-wave plan to replace the bad ones with post-quantum and modern algorithms.",
+    "developerName": "CobuildX AI",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://cobuildx.ai",
+    "privacyPolicyURL": "https://cobuildx.ai/privacy",
+    "termsOfServiceURL": "https://cobuildx.ai/terms",
+    "defaultPrompt": [
+      "Audit the cryptography in this repo",
+      "Is this encryption code safe after the NSA warning?",
+      "Plan the post-quantum migration for this service"
+    ],
+    "logo": "./.cursor-plugin/icon.png",
+    "composerIcon": "./.cursor-plugin/icon.png",
+    "screenshots": [],
+    "supportURL": "https://github.com/cobuild-tech/cbx-plugins/issues"
+  }
+}

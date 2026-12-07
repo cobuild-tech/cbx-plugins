@@ -1,6 +1,6 @@
 # cbx-plugins
 
-Migration plugins by CobuildX: five framework-to-React plugins and one cloud migration plugin (GCP to AWS).
+Migration plugins by CobuildX: five framework-to-React plugins, one cloud migration plugin (GCP to AWS), and a cryptography audit plugin.
 
 | Plugin | Description |
 |---|---|
@@ -10,6 +10,7 @@ Migration plugins by CobuildX: five framework-to-React plugins and one cloud mig
 | [jquery-to-react](jquery-to-react) | Migrate jQuery apps and pages to React — full rewrites or incremental strangler-fig migrations of any size, including jQuery plugins and jQuery UI. |
 | [vanillajs-to-react](vanillajs-to-react) | Migrate vanilla JavaScript apps and pages to React — full rewrites or incremental strangler-fig migrations of any size, from script-tag pages to ES-module apps. |
 | [gcp-to-aws](gcp-to-aws) | Migrate Google Cloud (GCP) workloads to AWS — compute, GKE, serverless, big data, and storage — from single snippets to full phased migrations. |
+| [crypto-audit](crypto-audit) | Find every cryptographic algorithm in a codebase, report each as GOOD or BAD against NIST IR 8547, CNSA 2.0 and the December 2026 NSA/CISA warning, and plan the move to post-quantum and modern algorithms. |
 
 ## License
 
@@ -25,6 +26,7 @@ These plugins are MIT-licensed open source. They need no account or sign-up, col
 /plugin install jquery-to-react@cbx-plugins
 /plugin install vanillajs-to-react@cbx-plugins
 /plugin install gcp-to-aws@cbx-plugins
+/plugin install crypto-audit@cbx-plugins
 ```
 
 ## Install in VS Code (GitHub Copilot)
@@ -46,6 +48,7 @@ copilot plugin install backbone-to-react@cbx-plugins
 copilot plugin install jquery-to-react@cbx-plugins
 copilot plugin install vanillajs-to-react@cbx-plugins
 copilot plugin install gcp-to-aws@cbx-plugins
+copilot plugin install crypto-audit@cbx-plugins
 ```
 
 ## Install in Codex
@@ -58,6 +61,7 @@ codex plugin add backbone-to-react@cbx-plugins
 codex plugin add jquery-to-react@cbx-plugins
 codex plugin add vanillajs-to-react@cbx-plugins
 codex plugin add gcp-to-aws@cbx-plugins
+codex plugin add crypto-audit@cbx-plugins
 ```
 
 Codex loads the migration skill. It does not run the bundled agents or the `/plan` command; the skill tells Codex to follow the agent instructions itself. For current React docs, add Context7 once:
@@ -85,6 +89,8 @@ for p in ember angular backbone jquery vanillajs; do
 done
 rsync -a --delete --exclude .claude-plugin --exclude .codex-plugin --exclude .mcp.json \
   /tmp/cbx-plugins/gcp-to-aws/ ~/.cursor/plugins/local/gcp-to-aws/
+rsync -a --delete --exclude .claude-plugin --exclude .codex-plugin \
+  /tmp/cbx-plugins/crypto-audit/ ~/.cursor/plugins/local/crypto-audit/
 ```
 
 ## Repository layout
@@ -120,11 +126,21 @@ gcp-to-aws/                      same plugin shape; its references are its own
     ├── mappings.md, compute.md, serverless.md, big-data.md, big-data-sql.md, storage.md
     ├── iam-identity.md, networking.md, cost-limits.md
     └── methodology/             phases, state format, validation, cutover (not synced from shared/)
+
+crypto-audit/                    audit-and-plan plugin; its references are its own
+├── agents/                      crypto-inventory (read-only sweep)
+├── commands/audit.md            writes CRYPTO-AUDIT.md + crypto-audit.json
+└── skills/cobuildx-ai-crypto-audit/references/
+    └── classification.md, detection-patterns.md, replacements.md, report-format.md, migration-plan.md
 ```
 
 Edit `shared/`, never the generated copies, then run `scripts/sync-shared.sh` and commit the result. CI fails if the copies drift or a reference is never routed.
 
 ## Changelog
+
+**crypto-audit 1.0.0**
+
+- New plugin. Inventories every cryptographic algorithm in a repo, rates each GOOD or BAD (Critical / High quantum-vulnerable / Medium) with sources (NIST IR 8547, CNSA 2.0, SP 800-131A, SP 800-63B, the 2 Dec 2026 NSA/CISA/ONCD advisory), and writes a wave-by-wave replacement plan. Changes no code.
 
 **gcp-to-aws 1.2.0; angular, ember, backbone-to-react 2.3.0; vanillajs-to-react 1.3.0**
 
