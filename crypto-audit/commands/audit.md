@@ -11,8 +11,8 @@ If no path was given, audit the whole repo in the current directory.
 Run Steps 1–4 of the `cobuildx-ai-crypto-audit` skill in Repo mode:
 inventory, classify, report, replacement plan.
 
-- Use only read-only search and file reads for the sweep; run no shell
-  commands that change anything.
+- Don't run shell commands. The inventory uses only read-only search
+  (`Grep`, `Glob`, `Read`) with the skill's core sweep patterns.
 - Write only `CRYPTO-AUDIT.md` and `crypto-audit.json` at the root of the
   audited path. Never edit source, config, keys or certificates, and
   never run commands that change state.

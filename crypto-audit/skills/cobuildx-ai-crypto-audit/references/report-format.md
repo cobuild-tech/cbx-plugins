@@ -47,7 +47,7 @@ outside the code. Ask the owner for each.>
 
 ## Coverage
 
-Files searched: n. Hits: n (code n, test n, docs n).
+Core sweep: complete / partial (say what was skipped). Files scanned: n. Hits: n (code n, test n, docs n).
 
 | Folder | Files | Hits | Findings | Dismissed (main reasons) |
 |---|---|---|---|---|
@@ -88,7 +88,7 @@ Files searched: n. Hits: n (code n, test n, docs n).
     }
   ],
   "not_visible": ["ALB TLS policy managed in another repo"],
-  "coverage": {"files": 0, "hits": 0, "findings": 0, "dismissed": 0,
+  "coverage": {"sweep": "complete", "files": 0, "hits": 0, "findings": 0, "dismissed": 0,
                "folders": {"lib": {"files": 0, "hits": 0, "findings": 0, "dismissed": 0}}}
 }
 ```

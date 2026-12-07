@@ -36,7 +36,12 @@ See [examples/sample-report.md](examples/sample-report.md).
 - `skills/cobuildx-ai-crypto-audit/`: workflow and references
   (classification rules, detection patterns, replacements, report format,
   migration waves)
-- `agents/crypto-inventory.md`: triages every hit from the sweep
+- `skills/cobuildx-ai-crypto-audit/references/detection-patterns.md`:
+  a fixed core sweep (same patterns every run, every folder) plus
+  targeted patterns per language
+- `agents/crypto-inventory.md`: runs the sweep and triages every hit
+
+The plugin ships no scripts or executables; it is markdown only.
 - `commands/audit.md`: `/crypto-audit:audit`
 
 No data leaves your machine; the plugin makes no network calls.
