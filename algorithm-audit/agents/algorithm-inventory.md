@@ -1,6 +1,6 @@
 ---
-name: crypto-inventory
-description: Read-only sweep of a repo for every cryptographic algorithm, parameter, library and config before a crypto audit. Use at the start of a crypto audit or post-quantum readiness check, to find encryption, hashing, signing, key exchange, password hashing, RNG, TLS/SSH/JWT/KMS settings and key files without filling the main conversation with file contents.
+name: algorithm-inventory
+description: Read-only sweep of a repo for every cryptographic algorithm, parameter, library and config before an algorithm audit. Use at the start of an algorithm audit or post-quantum readiness check, to find encryption, hashing, signing, key exchange, password hashing, RNG, TLS/SSH/JWT/KMS settings and key files without filling the main conversation with file contents.
 tools: Read, Grep, Glob
 ---
 

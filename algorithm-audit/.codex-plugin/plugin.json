@@ -1,5 +1,5 @@
 {
-  "name": "crypto-audit",
+  "name": "algorithm-audit",
   "version": "1.0.0",
   "description": "Audit the cryptography in your code against the December 2026 NSA/CISA warning and NIST IR 8547. Finds every algorithm in use, reports each as GOOD (keep) or BAD (broken or quantum-vulnerable) with its source, and writes a wave-by-wave plan to replace the bad ones with post-quantum and modern algorithms.",
   "author": {
@@ -7,7 +7,7 @@
     "email": "emmanuel.r@cobuildx.ai",
     "url": "https://cobuildx.ai"
   },
-  "homepage": "https://github.com/cobuild-tech/cbx-plugins/tree/main/crypto-audit",
+  "homepage": "https://github.com/cobuild-tech/cbx-plugins/tree/main/algorithm-audit",
   "repository": "https://github.com/cobuild-tech/cbx-plugins",
   "license": "MIT",
   "keywords": [
@@ -24,7 +24,7 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Crypto Audit",
+    "displayName": "Algorithm Audit",
     "shortDescription": "Find weak and quantum-vulnerable crypto, plan replacements",
     "longDescription": "Audit the cryptography in your code against the December 2026 NSA/CISA warning and NIST IR 8547. Finds every algorithm in use, reports each as GOOD (keep) or BAD (broken or quantum-vulnerable) with its source, and writes a wave-by-wave plan to replace the bad ones with post-quantum and modern algorithms.",
     "developerName": "CobuildX AI",

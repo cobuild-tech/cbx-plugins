@@ -77,10 +77,10 @@
       "category": "Developer Tools"
     },
     {
-      "name": "crypto-audit",
+      "name": "algorithm-audit",
       "source": {
         "source": "local",
-        "path": "./crypto-audit"
+        "path": "./algorithm-audit"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -3,7 +3,7 @@
 Write two files at the root of the audited scope. Never include key
 material or secret values in either.
 
-## CRYPTO-AUDIT.md
+## ALGORITHM-AUDIT.md
 
 ```markdown
 # Cryptography audit: <repo or path>
@@ -62,7 +62,7 @@ Core sweep: complete / partial (say what was skipped). Files scanned: n. Hits: n
 <only the source codes actually cited, with their full names>
 ```
 
-## crypto-audit.json
+## algorithm-audit.json
 
 ```json
 {
