@@ -30,30 +30,18 @@ Open a reference only when a step below says to.
 
 ## Step 1: Inventory (find everything)
 
-1. **Run the scanner first.** It searches the same way on every run, so
-   no folder depends on what you think of searching. Use the absolute
-   path of this skill's folder, exactly this command, with no shell
-   redirection:
-
-   ```
-   python3 -I "<this skill's folder>/scripts/scan.py" "<scope>"
-   ```
-
-   It writes `crypto-scan.txt` (compact listing) and `crypto-scan.json`
-   (full) to a new temp folder outside the repo and prints both paths. The
-   listing has every candidate line (secrets masked), every key or secret
-   file with its type, and a coverage count per top-level folder. It
-   rates nothing. **If the scanner can't run** (no Python, command
-   denied, sandbox), don't stop and don't ask: search by hand with
-   `references/detection-patterns.md` over every top-level folder, and
-   write "scanner not run" in the report's Coverage section.
+1. **Run the core sweep first.** Read `references/detection-patterns.md`
+   and run every row of its **Core sweep** table as a `Grep` over the
+   scope, plus its key-file `Glob`s and per-folder file counts. The fixed
+   list means every run searches the same way, and no folder depends on
+   what you think of searching. This is read-only and runs no commands.
 2. Delegate triage to the `crypto-inventory` agent (if your tool has no
    such agent, follow `../../agents/crypto-inventory.md` yourself). Pass
-   it the two paths the scanner printed and the absolute path of
+   it the scope and the absolute path of
    `references/detection-patterns.md`. The agent must account for
    **every** hit in code files and every key file: a finding, or
-   dismissed with a reason. Then it searches for anything the scanner
-   can't see.
+   dismissed with a reason. Then it searches for anything the core
+   sweep can't see.
 3. Every finding needs: `file:line`, the algorithm, key size / curve /
    mode / parameters, the library, and the **purpose** (encryption at
    rest, encryption in transit, key exchange, signature, hash/integrity,
@@ -93,7 +81,7 @@ Read `references/report-format.md`. Write `CRYPTO-AUDIT.md` and
 - a **GOOD** table: what is fine and stays as it is;
 - a **BAD** table: severity, location, algorithm, why, source, deadline;
 - the **Not visible** list;
-- **Coverage**: the scanner's per-folder counts, how many hits became
+- **Coverage**: the core sweep's per-folder counts, how many hits became
   findings and how many were dismissed (with grouped reasons), and any
   folder with files but no triage. A folder missing from Coverage is a
   gap; say so.

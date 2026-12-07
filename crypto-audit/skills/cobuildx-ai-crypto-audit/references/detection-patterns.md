@@ -1,6 +1,65 @@
 # Detection patterns
 
-Search for these patterns, then **read each hit in context**. A pattern
+## Core sweep (run every pattern, every audit)
+
+Run each row below as one `Grep` over the whole scope (case-insensitive,
+`output_mode: content`, with line numbers), so every audit searches the
+same way and no folder depends on what you think to look for. Account
+for every hit. Patterns use ripgrep syntax.
+
+| Category | Pattern |
+|---|---|
+| hash-weak | `md5\|md4\|ripemd\|crc32\|sha-?1([^0-9]\|$)` |
+| hash | `\b(sha-?(224\|256\|384\|512)\|sha3\|blake2\|blake3\|createHash\|MessageDigest\|hashlib)\b` |
+| cipher-weak (case-sensitive for the upper-case names) | `\b(3des\|des3\|desede\|des-ede\w*\|tripledes\|arcfour\|blowfish\|des-(cbc\|ecb\|cfb\|ofb))\b\|\b(DES\|RC4\|RC2\|ECB\|IDEA)\b\|\b(rc4\|rc2\|ecb)\b\|['"]des['"]` |
+| cipher | `\b(aes(-\|_)?(128\|192\|256)?\|chacha20\|xchacha\|gcm\|cbc\|ctr\|createCipher(iv)?\|Cipher\.getInstance\|AESGCM\|AesGcm\|secretbox)\b` |
+| public-key | `\b(ethers\|web3\|mnemonic\|HDNode\|HDNodeWallet\|rsa\|ecdsa\|ecdh\|ed25519\|ed448\|x25519\|x448\|secp256k1\|secp\d+r1\|prime256v1\|p-?256\|p-?384\|p-?521\|dsa\|diffie\|dhparam\|elliptic\|generateKeyPair\|KeyPairGenerator\|modulusLength\|namedCurve)\b` |
+| pqc | `\b(ml-?kem\|mlkem\|kyber\|ml-?dsa\|mldsa\|dilithium\|slh-?dsa\|sphincs\|falcon\|X25519MLKEM768\|lms\|xmss)\b` |
+| mac-kdf | `\b(hmac\|createHmac\|kmac\|hkdf\|pbkdf2\|Rfc2898DeriveBytes\|scrypt\|bcrypt\|argon2(id\|i\|d)?\|passlib\|password_hash)\b` |
+| rng-weak | `Math\.random\|\brandom\.(random\|randint\|choice\|randrange)\|java\.util\.Random\|new Random\(\|\bmath/rand\b\|\brand\(\)\|\bmt_rand\b\|\buniqid\b` |
+| rng | `\b(randomBytes\|getRandomValues\|randomUUID\|randomInt\|SecureRandom\|secrets\.(token\|choice)\|os\.urandom\|crypto/rand\|RandomNumberGenerator)\b` |
+| jwt | `\b(jwt\|jws\|jwe\|jose\|jsonwebtoken\|express-jwt\|pyjwt\|HS256\|HS384\|HS512\|RS256\|ES256\|PS256\|EdDSA)\b\|\balg(orithms?)?\s*[:=]` |
+| tls | `\b(ssl_protocols\|ssl_ciphers\|ssl_ecdh_curve\|SSLProtocol\|SSLCipherSuite\|TLSv1(\.[0-3])?\|SSLv[23]\|MinVersion\|minVersion\|min_tls_version\|minimum_protocol_version\|ssl_policy\|security_policy\|secureProtocol\|ciphers\|CurvePreferences\|KexAlgorithms\|HostKeyAlgorithms\|Groups)\b` |
+| verify-off | `rejectUnauthorized\s*:\s*false\|NODE_TLS_REJECT_UNAUTHORIZED\|verify\s*=\s*False\|CERT_NONE\|check_hostname\s*=\s*False\|InsecureSkipVerify\s*:\s*true\|danger_accept_invalid_certs\|VERIFY_NONE\|ServerCertificateValidationCallback\|TrustAll\|NoopHostnameVerifier` |
+| secret-assign | `\b[\w.]*(secret\|passw(or)?d\|passphrase\|api_?key\|private_?key\|priv_?key\|signing_?key\|enc(ryption)?_?key\|hmac_?key\|salt\|token_?key\|cookie_?secret\|session_?secret)\w*\s*[:=]\s*(['"`][^'"`\s]{4,}\|[A-Za-z0-9+/=_\-]{8,}\s*$)` |
+| secret-use | `jwt\.sign\(\|createHmac\(\|\bhmac\.new\(\|HMAC\.new\(\|Mac\.getInstance\|SecretKeySpec\(\|cookieParser\(\|cookie-parser\|express-session\|session\(\s*\{\|SESSION_SECRET\|SECRET_KEY\|app\.secret_key\|secret\s*:\s*['"`]` |
+| key-material | `-----BEGIN [A-Z0-9 ]*(PRIVATE KEY\|CERTIFICATE\|PUBLIC KEY\|PGP)[A-Z ]*-----` |
+| encoding-as-security | `\b(z85\|hashids\|btoa\|atob\|base64\|b64encode\|b64decode\|rot13\|xor)\b` |
+| kms-iac | `\b(aws_kms_key\|customer_master_key_spec\|key_spec\|key_usage\|google_kms_crypto_key\|azurerm_key_vault_key\|aws_acm_certificate\|key_algorithm\|tls_private_key\|aws_lb_listener\|google_compute_ssl_policy\|cloudfront\|viewer_certificate)\b` |
+| crypto-dep | `(cryptography\|pycryptodome\|pycrypto\|pyjwt\|python-jose\|crypto-js\|node-forge\|jsrsasign\|node-rsa\|jsonwebtoken\|express-jwt\|jose\|ethers\|web3\|tweetnacl\|libsodium\|bcrypt\|bcryptjs\|argon2\|bouncycastle\|bcprov\|jjwt\|nimbus-jose\|golang\.org/x/crypto\|ring\|rustls\|openssl\|hashids\|z85\|otplib\|speakeasy\|@simplewebauthn/[\w-]+)["']?\s*[:=]?\s*["'^~>=<]*\s*\d` |
+
+In the table, `\|` is a literal `|` in the regex (escaped for markdown).
+
+**Key and secret files.** `Glob` for `**/*.{pem,key,crt,cer,der,p12,pfx,jks,keystore,pub,asc,gpg,kdbx,ppk,p8}`,
+`**/id_{rsa,dsa,ecdsa,ed25519}*` and `**/.env*`. For each, read only the
+first lines to name the type (`BEGIN RSA PRIVATE KEY`, `BEGIN CERTIFICATE`,
+KeePass, binary). Never print the body.
+
+**Skip** `.git`, `node_modules`, `vendor`, `.venv`, `venv`, `env`,
+`__pycache__`, `dist`, `build`, `out`, `target`, `.next`, `.nuxt`,
+`coverage`, `.idea`, `.vscode`, `bower_components`, `.terraform`,
+`.gradle`, `Pods`, i18n/locale folders, lock files (`package-lock.json`,
+`yarn.lock`, `pnpm-lock.yaml`, `poetry.lock`, `Cargo.lock`, `go.sum`,
+`composer.lock`, `Gemfile.lock`), `*.min.js`, `*.min.css`, `*.map`, and a
+previous `CRYPTO-AUDIT.md` / `crypto-audit.json`.
+
+**Area of each hit.** `test` if the path has a `test`, `tests`, `spec`,
+`__tests__`, `e2e`, `cypress`, `fixture(s)` or `mock(s)` folder or ends
+in `.spec.*` / `.test.*`; `docs` for `.md` and `.html`; otherwise `code`.
+
+**Coverage.** For each top-level folder of the scope, count files
+(`Glob`) and core-sweep hits, so the report's Coverage table has a row
+per folder.
+
+**Masking.** Hit lines can contain secrets. Before quoting any line,
+replace every string literal on a secret-assign, secret-use or
+key-material line with `<n chars>`, and any long random-looking token on
+other lines the same way. Keep algorithm, mode and curve names.
+
+## Targeted patterns
+
+After the core sweep, use the patterns below to find what a fixed list
+misses. Search for these patterns, then **read each hit in context**. A pattern
 match isn't a finding until you know the algorithm, its parameters and
 its purpose. Skip `node_modules/`, `vendor/`, `.venv/`, `dist/`, `build/`,
 lock files and test fixtures, unless the user asks. List dependency
