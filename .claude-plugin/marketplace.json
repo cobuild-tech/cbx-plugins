@@ -39,8 +39,8 @@
       "description": "Convert Google Cloud (GCP) workloads to AWS. Paste GCP Terraform, config, or SDK code in any Claude app and get the AWS version, or plan and run a full migration of compute, serverless, big data, and storage in Claude Code."
     },
     {
-      "name": "crypto-audit",
-      "source": "./crypto-audit",
+      "name": "algorithm-audit",
+      "source": "./algorithm-audit",
       "description": "Audit the cryptography in your code against the December 2026 NSA/CISA warning and NIST IR 8547. Finds every algorithm in use, reports each as GOOD (keep) or BAD (broken or quantum-vulnerable) with its source, and writes a wave-by-wave plan to replace the bad ones with post-quantum and modern algorithms."
     }
   ]

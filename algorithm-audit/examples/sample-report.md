@@ -1,6 +1,6 @@
 # Sample report
 
-Produced by `/crypto-audit:audit` on a small test repo (Python, Node, Java, nginx, Terraform) with planted good and bad cryptography.
+Produced by `/algorithm-audit:audit` on a small test repo (Python, Node, Java, nginx, Terraform) with planted good and bad cryptography.
 
 ### Cryptography audit: fixture
 

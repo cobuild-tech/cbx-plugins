@@ -41,7 +41,7 @@ KeePass, binary). Never print the body.
 `.gradle`, `Pods`, i18n/locale folders, lock files (`package-lock.json`,
 `yarn.lock`, `pnpm-lock.yaml`, `poetry.lock`, `Cargo.lock`, `go.sum`,
 `composer.lock`, `Gemfile.lock`), `*.min.js`, `*.min.css`, `*.map`, and a
-previous `CRYPTO-AUDIT.md` / `crypto-audit.json`.
+previous `ALGORITHM-AUDIT.md` / `algorithm-audit.json`.
 
 **Area of each hit.** `test` if the path has a `test`, `tests`, `spec`,
 `__tests__`, `e2e`, `cypress`, `fixture(s)` or `mock(s)` folder or ends

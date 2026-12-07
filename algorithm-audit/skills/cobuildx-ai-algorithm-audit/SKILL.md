@@ -1,11 +1,11 @@
 ---
-name: cobuildx-ai-crypto-audit
+name: cobuildx-ai-algorithm-audit
 description: "Use when the user asks to audit, check, inventory, or review the cryptography in code or configuration: which encryption, hashing, signing, key-exchange, password-hashing, TLS, SSH, JWT, KMS, or certificate algorithms are used, and whether they are still safe. Also use for questions about the December 2026 NSA/CISA/ONCD cryptography warning (advisory PP-26-4956), NIST IR 8547 deprecation of RSA/ECDSA/EdDSA/(EC)DH, CNSA 2.0, post-quantum readiness or migration (ML-KEM, ML-DSA, SLH-DSA, hybrid TLS), \"is this crypto safe\", \"is MD5/SHA-1/RSA/AES-128 OK\", or for planning how to replace weak or quantum-vulnerable algorithms."
 metadata:
   version: "1.0.0"
 ---
 
-# Crypto Audit
+# Algorithm Audit
 
 Find every cryptographic algorithm in use, rate each one **GOOD** (keep it,
 report it as good) or **BAD** (report why and from which source), and write
@@ -22,7 +22,7 @@ Open a reference only when a step below says to.
   `references/replacements.md`. Answer inline with one row per algorithm
   (verdict, why, source, replacement). Write no files. End with one line:
   "For a whole-repo audit, open the repo in Claude Code and run
-  `/crypto-audit:audit`."
+  `/algorithm-audit:audit`."
 - **Repo mode.** Use this when there is a repo or folder to audit. Follow
   Steps 1–4. Before Step 1, tell the user in one sentence that you'll list
   every algorithm, rate it, and write a report and replacement plan, and
@@ -35,8 +35,8 @@ Open a reference only when a step below says to.
    scope, plus its key-file `Glob`s and per-folder file counts. The fixed
    list means every run searches the same way, and no folder depends on
    what you think of searching. This is read-only and runs no commands.
-2. Delegate triage to the `crypto-inventory` agent (if your tool has no
-   such agent, follow `../../agents/crypto-inventory.md` yourself). Pass
+2. Delegate triage to the `algorithm-inventory` agent (if your tool has no
+   such agent, follow `../../agents/algorithm-inventory.md` yourself). Pass
    it the scope and the absolute path of
    `references/detection-patterns.md`. The agent must account for
    **every** hit in code files and every key file: a finding, or
@@ -74,8 +74,8 @@ MD5 for passwords is Critical. Every verdict cites a source from
 
 ## Step 3: Report
 
-Read `references/report-format.md`. Write `CRYPTO-AUDIT.md` and
-`crypto-audit.json` at the root of the audited scope, with:
+Read `references/report-format.md`. Write `ALGORITHM-AUDIT.md` and
+`algorithm-audit.json` at the root of the audited scope, with:
 
 - a summary (counts by verdict, the top risks in plain words);
 - a **GOOD** table: what is fine and stays as it is;
@@ -94,7 +94,7 @@ Read `references/report-format.md`. Write `CRYPTO-AUDIT.md` and
    that must be re-encrypted, keys or certificates to rotate, peers or
    clients that must upgrade, and protocol compatibility.
 2. Read `references/migration-plan.md` and put every BAD row into a wave.
-   Add the plan to `CRYPTO-AUDIT.md` under **Replacement plan**.
+   Add the plan to `ALGORITHM-AUDIT.md` under **Replacement plan**.
 3. Stop and summarise for the user: the counts, the Critical items, and
    the first wave. If they ask you to fix something, do one item at a
    time, keep the old path readable until data and peers have moved, and

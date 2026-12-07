@@ -1,4 +1,4 @@
-# crypto-audit
+# algorithm-audit
 
 Audit the cryptography in a codebase after the December 2026 NSA / CISA /
 ONCD warning and NIST IR 8547.
@@ -13,35 +13,35 @@ ONCD warning and NIST IR 8547.
    SHA-256+, hybrid X25519MLKEM768, ML-DSA, TLS 1.3…), what it touches,
    and a wave in the migration order.
 
-It writes `CRYPTO-AUDIT.md` and `crypto-audit.json`. It changes no code
+It writes `ALGORITHM-AUDIT.md` and `algorithm-audit.json`. It changes no code
 unless you ask it to fix something.
 
 ## Install
 
 ```
-/plugin install crypto-audit --marketplace cobuild-tech/cbx-plugins
+/plugin install algorithm-audit --marketplace cobuild-tech/cbx-plugins
 ```
 
 Other tools (Copilot, Codex, Cursor): see the [repo README](../README.md).
 
 ## Use
 
-- Claude Code: `/crypto-audit:audit` or `/crypto-audit:audit services/payments`
+- Claude Code: `/algorithm-audit:audit` or `/algorithm-audit:audit services/payments`
 - Any Claude app: paste code or config and ask "is this crypto safe?"
 
 See [examples/sample-report.md](examples/sample-report.md).
 
 ## Contents
 
-- `skills/cobuildx-ai-crypto-audit/`: workflow and references
+- `skills/cobuildx-ai-algorithm-audit/`: workflow and references
   (classification rules, detection patterns, replacements, report format,
   migration waves)
-- `skills/cobuildx-ai-crypto-audit/references/detection-patterns.md`:
+- `skills/cobuildx-ai-algorithm-audit/references/detection-patterns.md`:
   a fixed core sweep (same patterns every run, every folder) plus
   targeted patterns per language
-- `agents/crypto-inventory.md`: runs the sweep and triages every hit
+- `agents/algorithm-inventory.md`: runs the sweep and triages every hit
 
 The plugin ships no scripts or executables; it is markdown only.
-- `commands/audit.md`: `/crypto-audit:audit`
+- `commands/audit.md`: `/algorithm-audit:audit`
 
 No data leaves your machine; the plugin makes no network calls.
