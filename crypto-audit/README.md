@@ -36,10 +36,7 @@ See [examples/sample-report.md](examples/sample-report.md).
 - `skills/cobuildx-ai-crypto-audit/`: workflow and references
   (classification rules, detection patterns, replacements, report format,
   migration waves)
-- `skills/cobuildx-ai-crypto-audit/scripts/scan.py`: deterministic first
-  pass (standard-library Python, read-only, masks secrets), so every run
-  covers every folder the same way
-- `agents/crypto-inventory.md`: triages every scanner hit
+- `agents/crypto-inventory.md`: triages every hit from the sweep
 - `commands/audit.md`: `/crypto-audit:audit`
 
 No data leaves your machine; the plugin makes no network calls.

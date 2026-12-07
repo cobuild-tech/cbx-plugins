@@ -11,12 +11,12 @@ Scope: the directory you were given, or the whole repo if none was given.
 
 ## How to sweep
 
-You are given the scanner's output (`crypto-scan.txt`, with the full
-list in `crypto-scan.json`) and the path of `detection-patterns.md`. If
-you were given no scanner output, run the sweep in step 4 by hand over
-every top-level folder, and say so.
+You are given the hit list from the sweep (per-folder) and the path of
+`detection-patterns.md`. If you were given no hit list, run the sweep
+yourself with `detection-patterns.md` over every top-level folder, and
+say so.
 
-1. **Account for every scanner hit in code files, and every key file.**
+1. **Account for every hit in code files, and every key file.**
    Open each file that has hits and read enough around each hit to know
    the algorithm, its parameters (key size, curve, mode, IV/nonce source,
    iterations, cost), the library, and the purpose. Each hit ends as a
@@ -31,13 +31,13 @@ every top-level folder, and say so.
 3. **Follow values to their source.** If an algorithm, key size or key
    comes from config or an env var, find where it is set. If it is set
    outside the repo, record it as **not visible**.
-4. **Then look past the scanner.** Using `detection-patterns.md`, search
+4. **Then look past the pattern list.** Using `detection-patterns.md`, search
    for what a fixed list misses: wrappers (`security.hash(...)` calling
    MD5 elsewhere), values used as if they were secure (encodings,
    home-made schemes, `Math.random` for anything guessable), and
    dependency versions with known signature or token bypasses.
 5. Never copy key material, secrets, or passwords into your output, even
-   short or fake ones. The scanner masks them; keep them masked. Give the
+   short or fake ones. Give the
    path, the line and "hardcoded secret".
 
 ## Output
@@ -54,7 +54,7 @@ Purpose is one of: `encryption-at-rest`, `encryption-in-transit`,
 
 Then list:
 
-- **Coverage:** one row per top-level folder from the scanner: files,
+- **Coverage:** one row per top-level folder from the sweep: files,
   hits, findings, dismissed. Every folder with hits must appear.
 
 - **Dependencies:** crypto libraries and versions found in manifests.
