@@ -7,9 +7,10 @@ match. Cite the source code (e.g. `[IR8547]`) in the report.
 
 | Code | Source |
 |---|---|
-| `[ADV-2026]` | Joint statement by ONCD, NSA and CISA, 2 Dec 2026, plus NSA Cybersecurity Advisory PP-26-4956: AI labs disclosed findings affecting "some cryptography in use"; no algorithm named; inventory cryptography and move to post-quantum now. |
-| `[IR8547]` | NIST IR 8547 (final 27 Oct 2026): RSA, ECDSA, EdDSA, finite-field DH and ECDH deprecated after 2030, disallowed after 2035. Replacements: FIPS 203/204/205. |
-| `[CNSA2]` | NSA CNSA 2.0: ML-KEM-1024, ML-DSA-87, LMS/XMSS, AES-256, SHA-384/512. New national security system purchases must support it from 1 Jan 2027. |
+| `[ADV-2026]` | "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities", ONCD, NSA and CISA, 2 Dec 2026 (cisa.gov). AI companies disclosed discoveries affecting "some cryptography currently in use"; **no algorithm is named**; the current assessment is that they "do not present an immediate and widespread threat", but infrastructure must be upgraded "expeditiously". It cites Executive Order 14412. The accompanying NSA advisory PP-26-4956 ("Immediate Actions to Push Toward Post-Quantum") is reported by secondary sources; nsa.gov was not reachable to verify it. |
+| `[IR8547]` | NIST IR 8547, *Transition to Post-Quantum Cryptography Standards*, final 27 Oct 2026. **All** quantum-vulnerable public-key algorithms (RSA, ECDSA, EdDSA, finite-field DH/MQV, ECDH/ECMQV) at every security strength are deprecated after 2030 and disallowed after 2035. The 2024 draft limited the 2030 step to 112-bit strength; the final extends it to all strengths, including RSA-3072, P-256 and Ed25519. Symmetric standards at the 112-bit level are disallowed in 2030. Replacements: FIPS 203/204/205. |
+| `[OMB2615]` | OMB M-26-15 and EO 14412, as cited in IR 8547: US federal high-value assets and high-impact systems must use post-quantum key establishment by 31 Dec 2030 and post-quantum signatures by 31 Dec 2031; agencies must support TLS 1.3 by 2 Jan 2030 (EO 14306). Applies to federal systems and their suppliers. |
+| `[CNSA2]` | NSA CNSA 2.0: ML-KEM-1024, ML-DSA-87, LMS/XMSS, AES-256, SHA-384/512 (ML-KEM-768 and ML-DSA-65 don't meet it). New national security system acquisitions must support it from 1 Jan 2027, per secondary sources; the NSA FAQ was not reachable to verify. |
 | `[SP131A]` | NIST SP 800-131A: transitions for key lengths and algorithms (DES, 3DES, SHA-1 signatures, RSA < 2048). |
 | `[SP63B]` | NIST SP 800-63B: password storage (salted, memory-hard or iterated KDF). |
 | `[RFC8996]` | RFC 8996: TLS 1.0 and 1.1 deprecated. |
@@ -45,11 +46,16 @@ schedule and the advisory, not because they are broken today.
 
 ## Rule 2: High (BAD, quantum-vulnerable public-key crypto)
 
+Federal systems and their suppliers have earlier dates: post-quantum key
+establishment by 31 Dec 2030 and signatures by 31 Dec 2031 for
+high-value and high-impact systems `[OMB2615]`. Ask whether the repo is
+in that scope and use those dates if it is.
+
 Any size, any curve:
 
 | Finding | Purpose | Note |
 |---|---|---|
-| RSA (2048+), RSA-PSS, RSA-OAEP | signatures, key transport | `[IR8547]` `[ADV-2026]` |
+| RSA (2048+, including 3072 and 4096), RSA-PSS, RSA-OAEP | signatures, key transport | `[IR8547]` `[ADV-2026]` |
 | ECDSA (P-256, P-384, P-521, secp256k1) | signatures, certificates, JWT ES*, code signing | `[IR8547]` `[ADV-2026]` |
 | EdDSA (Ed25519, Ed448) | signatures, SSH keys | `[IR8547]` `[ADV-2026]` |
 | ECDH / X25519 / X448 alone, finite-field DH, DSA | key exchange | `[IR8547]` `[ADV-2026]` |

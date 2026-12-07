@@ -18,8 +18,11 @@ algorithm's read path until all data and all peers have moved.
 - Critical: now.
 - CNSA 2.0 systems: new purchases from 1 Jan 2027 `[CNSA2]`.
 - Quantum-vulnerable public key: deprecated after 2030, disallowed after
-  2035 `[IR8547]`; the Dec 2026 advisory asks for the move to start now
-  `[ADV-2026]`.
+  2035, at every key size `[IR8547]`; the Dec 2026 joint statement asks
+  for the upgrade to happen expeditiously `[ADV-2026]`.
+- US federal high-value and high-impact systems: post-quantum key
+  establishment by 31 Dec 2030, signatures by 31 Dec 2031, TLS 1.3 by
+  2 Jan 2030 `[OMB2615]`.
 
 ## For each plan row give
 

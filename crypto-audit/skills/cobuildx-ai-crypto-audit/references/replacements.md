@@ -42,8 +42,10 @@ repo against the library's current release notes before promising an API.
 - **Target:** hybrid **X25519MLKEM768** (ML-KEM-768 + X25519); ML-KEM-1024
   where CNSA 2.0 applies.
 - TLS: OpenSSL 3.5+ (`Groups X25519MLKEM768:X25519`), BoringSSL,
-  Go 1.24+ (default), rustls 0.23+, Java JDK 24+ (ML-KEM via JEP 496),
-  .NET 10 (`MLKem`), Node on OpenSSL 3.5+. Cloud: AWS ALB/NLB `-PQ-`
+  Go 1.24+ (on by default), rustls 0.23+, Node on OpenSSL 3.5+. Java
+  has ML-KEM as an API from JDK 24 (JEP 496), but hybrid TLS groups
+  arrived later; check the JDK release notes for the version in use.
+  .NET 10 has `MLKem` for app-level use. Cloud: AWS ALB/NLB `-PQ-`
   TLS policies, CloudFront, Cloudflare (on by default).
 - App-level: Python `oqs` / `pqcrypto` or `cryptography` when it ships
   ML-KEM; Go `crypto/mlkem`; Java `KEM.getInstance("ML-KEM")`.
