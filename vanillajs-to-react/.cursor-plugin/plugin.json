@@ -20,5 +20,5 @@
     "refactoring",
     "modernization"
   ],
-  "logo": ".cursor-plugin/icon.png"
+  "logo": "https://raw.githubusercontent.com/cobuild-tech/cbx-plugins/main/assets/vanillajs-to-react-icon.png"
 }

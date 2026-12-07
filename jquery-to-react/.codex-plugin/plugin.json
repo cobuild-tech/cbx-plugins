@@ -41,8 +41,8 @@
       "Plan a migration of this jQuery app to React",
       "Continue the jQuery-to-React migration"
     ],
-    "logo": "./.cursor-plugin/icon.png",
-    "composerIcon": "./.cursor-plugin/icon.png",
+    "logo": "https://raw.githubusercontent.com/cobuild-tech/cbx-plugins/main/assets/jquery-to-react-icon.png",
+    "composerIcon": "https://raw.githubusercontent.com/cobuild-tech/cbx-plugins/main/assets/jquery-to-react-icon.png",
     "screenshots": [],
     "supportURL": "https://github.com/cobuild-tech/cbx-plugins/issues"
   }
