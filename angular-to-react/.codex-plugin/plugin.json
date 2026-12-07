@@ -42,8 +42,8 @@
       "Plan a migration of this Angular app to React",
       "Continue the Angular-to-React migration"
     ],
-    "logo": "./.cursor-plugin/icon.png",
-    "composerIcon": "./.cursor-plugin/icon.png",
+    "logo": "https://raw.githubusercontent.com/cobuild-tech/cbx-plugins/main/assets/angular-to-react-icon.png",
+    "composerIcon": "https://raw.githubusercontent.com/cobuild-tech/cbx-plugins/main/assets/angular-to-react-icon.png",
     "screenshots": [],
     "supportURL": "https://github.com/cobuild-tech/cbx-plugins/issues"
   }

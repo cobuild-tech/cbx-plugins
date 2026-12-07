@@ -42,8 +42,8 @@
       "Is this encryption code safe after the NSA warning?",
       "Plan the post-quantum migration for this service"
     ],
-    "logo": "./.cursor-plugin/icon.png",
-    "composerIcon": "./.cursor-plugin/icon.png",
+    "logo": "https://raw.githubusercontent.com/cobuild-tech/cbx-plugins/main/assets/algorithm-audit-icon.png",
+    "composerIcon": "https://raw.githubusercontent.com/cobuild-tech/cbx-plugins/main/assets/algorithm-audit-icon.png",
     "screenshots": [],
     "supportURL": "https://github.com/cobuild-tech/cbx-plugins/issues"
   }

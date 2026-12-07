@@ -42,8 +42,8 @@
       "Plan a migration of this GCP project to AWS",
       "Continue the GCP-to-AWS migration"
     ],
-    "logo": "./.cursor-plugin/icon.png",
-    "composerIcon": "./.cursor-plugin/icon.png",
+    "logo": "https://raw.githubusercontent.com/cobuild-tech/cbx-plugins/main/assets/gcp-to-aws-icon.png",
+    "composerIcon": "https://raw.githubusercontent.com/cobuild-tech/cbx-plugins/main/assets/gcp-to-aws-icon.png",
     "screenshots": [],
     "supportURL": "https://github.com/cobuild-tech/cbx-plugins/issues"
   }
